@@ -1,0 +1,59 @@
+import time
+import math
+
+# ==========================================
+# MISSION: MARS LANDING - RE-ENTRY PHASE
+# SYSTEM: WENZY-V2 AUTOPILOT
+# OBJECTIVE: LAND BELOW 5 M/S
+# ==========================================
+
+def mars_landing_protocol():
+    # Initial Conditions
+    altitude = 2000.0   # Meters
+    velocity = 120.0    # m/s (Initial entry speed)
+    fuel = 200.0        # Liters
+    gravity = 3.71      # Mars gravity (m/s^2)
+    drag_coefficient = 0.15 # Air resistance factor
+    
+    print("--- INITIATING MARS DESCENT PROTOCOL ---")
+    time.sleep(1)
+
+    print(f"{'ALTITUDE':<10} | {'SPEED':<10} | {'FUEL':<10} | {'ENGINE'}")
+    print("-" * 50)
+
+    while altitude > 0:
+        # 1. Physics Calculation: Gravity vs Drag
+        # Drag formula: Force = k * v^2
+        drag_force = drag_coefficient * (velocity ** 2) * 0.01
+        acceleration = gravity - drag_force
+        
+        # 2. Autopilot Logic: Engine Thrusters
+        engine_status = "OFF"
+        if altitude < 500 and velocity > 10:
+            if fuel > 0:
+                thrust = 15.0  # Counter-acceleration
+                acceleration -= thrust
+                fuel -= 10
+                engine_status = "ON 🔥"
+        
+        # 3. Update Flight Data
+        velocity += acceleration
+        altitude -= velocity
+        
+        if altitude < 0: altitude = 0
+
+        print(f"{altitude:<10.1f} | {velocity:<10.1f} | {fuel:<10.1f} | {engine_status}")
+        time.sleep(0.3)
+
+    print("-" * 50)
+    
+    # Final Result
+    if velocity <= 7.0:
+        print("SUCCESS! WENZY-V2 has touched down on the Jezero Crater.")
+        print("Welcome to Mars, Engineer!")
+    else:
+        print("CRITICAL FAILURE! Impact velocity too high.")
+        print("Result: Structural Disintegration.")
+
+if __name__ == "__main__":
+    mars_landing_protocol()
